@@ -1,1 +1,143 @@
 Welcome to the ELM_Bring_up_Petalinux wiki!
+
+# GEM Project
+
+# EEPROM Tests
+## Vivado Project
+-  Creating project in Vivado by sourcing given .tcl file and enabling i2c0 with **MIO 10-11**
+
+- Then running synthesis, implementation and generating bitstream as EEPROM is directly connected to PS through MIO. Then exporting the hardware.
+
+The hardware TCL file of the Vivado Project can be found at-> ELM_Bring_up_Petalinux/I2C/TCL
+
+## Petalinux Project
+- Then creating Petalinux project following the steps given below:
+### Kernel Configuration
+ In step where command petalinux-config -c kernel is executed; we have to make following kernel configurations to get inbuilt i2c petalinux driver-   
+
+ - Kernel Configuration->Device Drivers->I2C Support->I2C Hardware Support-> Cadence I2c Controller
+  
+### Rootfs Configuration
+- Can include custom made applications
+- The path to include gcc compiler, i2ctools and custom applications goes like:
+  - Filesystem Packages->misc->gcc-runtime->Enable ALL
+  - Filesystem Packages->misc->packagegroup-core-buildessential->Enable ALL
+  - base->i2ctools->Enable ALL
+### Device Tree Settings
+As a requirement for this driver you need to add the device to the **device tree** as shown below:
+- The structure of device tree is influenced by the generated device tree by Vivado itself. This is present in directory 
+ > /plnx-proj/components/plnx_workspace/device-tree/device-tree
+```html
+i2c0: i2c@ff020000 {
+compatible = "cdns,i2c-r1p14", "cdns,i2c-r1p10";
+status = "disabled";
+interrupt-parent = <&gic>;
+interrupts = <0 17 4>;
+reg = <0x0 0xff020000 0x0 0x1000>;
+#address-cells = <1>;
+#size-cells = <0>;
+power-domains = <&zynqmp_firmware 37>;
+};
+
+```
+- Editing this DT for our use and placing in user-made DT directory:
+ > /plnx-proj/project-spec/meta-user/recipes-bsp/device-tree/files
+- The new Device Tree(including both the MAC and Utility EEPROM) is: 
+
+```html
+/include/ "system-conf.dtsi"
+/ {
+
+i2c0 {
+
+status = "okay";
+clock-frequency = <400000>;
+bus-id = <0>;
+clocks = <&zynqmp_clk 61>;
+compatible = "cdns,i2c-r1p14", "cdns,i2c-r1p10";
+interrupt-parent = <&gic>;
+interrupts = <0 17 4>;
+reg = <0x0 0xff020000 0x0 0x1000>;
+xlnx,has-interrupt = <0x0>;
+
+eeprom@50 {
+
+compatible = "microchip,24aa02e48";
+reg = <0x50>;
+};
+
+eeprom@51{
+                compatible = "at24,24a256";
+                reg = <0x51>;
+        };
+};
+};
+```
+- Build the Petalinux Project
+
+## Testing Codes
+
+### Shell Scripts
+
+Both the EEPROMS were attempted to test through [this Driver](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842160/Cadence+I2C+Driver) after making some necessary changes to accommodate our design.
+
+But we first need to Instantiate the Device before executing the code by-
+ > echo eeprom 0x50 > /sys/bus/i2c/devices/i2c-0/new_device 
+- and
+ > echo eeprom 0x51 > /sys/bus/i2c/devices/i2c-0/new_device
+- for the utility and MAC eeprom respectively
+
+The final shell script can be found at -> ELM_Bring_up_Petalinux/I2C/Shell_Scripts/
+
+The script can be executed using 
+ > ./i2c_eeprom_helper.sh i2c 0 16
+
+where
+ - `i2c` The EEPROM to test in the /sys filesystem, a full path.
+ - `0` is the offfset from the start of the EEPROM, this allows multiple tests to be run at the same time on the same EEPROM.
+ - `16` is the number of bytes to read/write at the offset from the start of the EEPROM.
+
+
+### C Program
+
+We also attempted to test both the EEPROMS using [i2cset](https://manpages.debian.org/unstable/i2c-tools/i2cset.8.en.html) and [i2cget](https://manpages.debian.org/unstable/i2c-tools/i2cget.8.en.html) with the help of a C program which could be compiled directly on the board.
+
+This file can be found at -> ELM_Bring_up_Petalinux/I2C/C_program/
+
+The configuration file can be executed as follows: 
+ > gcc eeprom_config.c -o 'name of the executable file' 
+- and then,
+
+ > ./'name of the executable file'
+
+# Clock Synthesizers
+## Configuration of Si5344
+The SI devices have a proprietary software called ClockBuilder Pro which can generate the register values for any necessary and possible output frequency. This file can be generated as a header file for a C code which can write the register values using i2c-tools commands. The SI5338 had a readymade sample project which was used by us to configure the IC directly. On the basis of this project, SI5344 was actually configured from scratch.
+
+## ClockBuilder Pro Flow
+Version 3.3 was used while building this project. The basic logic must be same in all further or previous versions
+ 1. Create a New project
+ 2. Choose Jitter Attenuators(SI5344)
+ 3. Set any 8 character or less Device ID (NULL PADDED)
+ 4. Device Revision D
+ 5. Vdd core 1.8V of host device. This is found from the schematics for this device.(Set address as 11010XX==0x68)
+ 6. External Source Type Xtal= 48 Mhz (schematics)
+ 7. Enable Free run only mode (suggested in reference project)
+ 8. All outputs should be enabled (suggested in reference project)
+    1. Stop Low
+    2. LVDS 3.3V
+    3. 250Mhz with Auto Divider
+ 9. DCO should be set to FINC/FDEC register control
+ 10. Maximize number of low jitter outputs in frequency planner
+ 11. All other steps are taken care of by the software because of Step 7 choice.
+ 12. After finishing the project export the project, especially the register file **as a C code header file**
+
+The config and header file for the example project of Si5338 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5338/
+
+The config and header file for the Si5344 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5344/
+
+The configuration file can be executed as follows: 
+ > gcc si5344_config.c -o 'name of the executable file' 
+- and then,
+
+ > ./'name of the executable file'
