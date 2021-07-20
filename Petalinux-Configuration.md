@@ -157,5 +157,5 @@ After copy root filesystem to the rootfs partition of the SD card: <br />
 
 
 ## PS
-
+Several useful packages have been added to the prepared root file system of CentOS 8::net-tools, i2c-tools, cmake, make, git, htop, g++, boost. Other packages which are required for bring up tests are added using rpm.
    
