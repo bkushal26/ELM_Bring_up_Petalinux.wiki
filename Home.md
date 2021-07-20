@@ -1,6 +1,39 @@
 Welcome to the ELM_Bring_up_Petalinux wiki!
 
 # GEM Project
+## Petalinux Project settings-
+*  Configured macb Driver in kernel Configuration. Steps for checking macb driver configuration:- 
+ -  ```petalinux-config -c kernel ```
+ - Then go to to `Device Drivers--> Network device support--> Ethernet Driver Support-->` \
+ 		`[*] Cadence devices`\
+		`<*> Cadence MACB/GEM support ` (this option is not selected by default, press 'y' to select, 'n' to deselect.)
+ - use left/right arrow keys to `<Save>` option.
+	
+*  Configure `iperf3` application. 
+- In your `<project_dir>/project-spec/meta-user/recipes-core/images/petalinux-image.bb` append add the following line:\
+   ```IMAGE_INSTALL_append = " iperf3"```(be aware of the extra space)
+- In ```petalinux-config -c rootfs``` -> user packages, enable iperf3
+
+## GEM Bring up Tests-
+Two tests are conducted-
+ - Ping
+ - iperf
+
+* shellScripts folder includes shell scripts to automate the tests.
+1. ping_iperf_client.sh-To be sourced on Board by- ``` sh ping_iperf_clinet.sh ```
+2. ping_iperf_slient.sh-To be sourced on Host PC by- ``` sh ping_iperf_server.sh ```
+
+*Note-Current Petalinux images are configured to static IP settings
+
+#### Note regarding iperf tests- 
+ If after launching shell script on the server, if this error is printed-```iperf3: error - unable to connect to server: No route to host``` then chances are firewall is blocking the iperf data packets. In that case, Follow the following steps-
+ 1. Check if the port is open by- ``` sudo firewall-cmd --list-ports ```
+ 2. If you dont see 5201/udp or 5201/tcp, add them by- <br />
+ ```
+sudo firewall-cmd --permanent --add-port=5201/udp 
+sudo firewall-cmd --permanent --add-port=5201/tcp 
+sudo firewall-cmd --reload 
+ ```
 
 # EEPROM Tests
 ## Vivado Project
