@@ -1,6 +1,6 @@
 # Petalinunx Configuration for ELM
 
-_note-_ This page is under development and is known to be incomplete. Reference document from A. Greshilov, UF is used, and modifications being done as per the progress. 
+_note-_ This page is under development and is known to be incomplete. Reference document from A. Greshilov, UF is used, and modifications are being done as per the progress. 
 
 ## Prerequisites
 
@@ -12,8 +12,8 @@ As the firmware is exported including a bitstream, in the root of the Vivado pro
 
 ## Building Linux 
 
-Now we are ready to follow the next steps to create Petalinux project and to build kernel images:
-1. Open terminal, go to the petalinux installation directory and set petalinux environment by command: 
+Now we are ready to follow the next steps to create the Petalinux project and to build kernel images:
+1. Open terminal, go to the Petalinux installation directory, and set petalinux environment by command: 
 
 * ```source settings.sh```		(For Bash as user login shell)
 * ```source settings.csh```		(For C shell as user login shell)
@@ -47,7 +47,19 @@ When the initialization is complete, a configuration menu will be shown:
 Image to be added 
 
 ```
-Here you can set all configuration settings you need otherwise you can leave the default settings. _[add your kernel config steps here]_
+Here you can set all configuration settings you need otherwise you can leave the default settings. For ELM bring up firmware add the following settings: 
+  * Configured macb Driver in kernel Configuration. Steps for checking macb driver configuration:- <br />
+
+   - Then go to to `Device Drivers--> Network device support--> Ethernet Driver Support-->` <br />
+ 		`[*] Cadence devices` <br />
+		`<*> Cadence MACB/GEM support ` (this option is not selected by default, press 'y' to select, 'n' to deselect.) <br />
+   - use left/right arrow keys to `<Save>` option.
+
+ * Then go to to <br /> 
+ `Device Drivers--> I2C support--> I2C support(I2C[=y])I2C hardware Bus Support-->[*] Cadence I2C controller ` <br />
+ (this option is not selected by default, press 'space bar' to select, 'n' to deselect.)
+ use left/right arrow keys to `<Save>` option.
+
 Save and exit the menu. The kernel configuration process will continue and will issue the following message when completed.
 
 13. Once this process is completed, you can modify the device tree file to allow all required modifications in requested device tree nodes from reserved for this `system-user.dtsi` file.
