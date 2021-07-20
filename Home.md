@@ -1,12 +1,6 @@
 Welcome to the ELM_Bring_up_Petalinux wiki!
 
 # GEM Project
-	
-*  Configure `iperf3` application. NOTE- THIS NEEDS TO BE REPLACED BY RPM PACKAGES
-- In your `<project_dir>/project-spec/meta-user/recipes-core/images/petalinux-image.bb` append add the following line:\
-   ```IMAGE_INSTALL_append = " iperf3"```(be aware of the extra space)
-- In ```petalinux-config -c rootfs``` -> user packages, enable iperf3
-
 ## GEM Bring up Tests-
 Two tests are conducted-
  - Ping
@@ -16,7 +10,7 @@ Two tests are conducted-
 1. ping_iperf_client.sh-To be sourced on Board by- ``` sh ping_iperf_clinet.sh ```
 2. ping_iperf_slient.sh-To be sourced on Host PC by- ``` sh ping_iperf_server.sh ```
 
-*Note-Current Petalinux images are configured to static IP settings
+* Note-Current Petalinux images are configured to static IP settings
 
 #### Note regarding iperf tests- 
  If after launching shell script on the server, if this error is printed-```iperf3: error - unable to connect to server: No route to host``` then chances are firewall is blocking the iperf data packets. In that case, Follow the following steps-
