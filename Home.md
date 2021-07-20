@@ -1,15 +1,8 @@
 Welcome to the ELM_Bring_up_Petalinux wiki!
 
 # GEM Project
-## Petalinux Project settings-
-*  Configured macb Driver in kernel Configuration. Steps for checking macb driver configuration:- 
- -  ```petalinux-config -c kernel ```
- - Then go to to `Device Drivers--> Network device support--> Ethernet Driver Support-->` \
- 		`[*] Cadence devices`\
-		`<*> Cadence MACB/GEM support ` (this option is not selected by default, press 'y' to select, 'n' to deselect.)
- - use left/right arrow keys to `<Save>` option.
 	
-*  Configure `iperf3` application. 
+*  Configure `iperf3` application. NOTE- THIS NEEDS TO BE REPLACED BY RPM PACKAGES
 - In your `<project_dir>/project-spec/meta-user/recipes-core/images/petalinux-image.bb` append add the following line:\
    ```IMAGE_INSTALL_append = " iperf3"```(be aware of the extra space)
 - In ```petalinux-config -c rootfs``` -> user packages, enable iperf3
