@@ -23,46 +23,50 @@ Environment variable `$PETALINUX` should point to the installed PetaLinux path.
 
 3. Change to the directory under which you want PetaLinux projects to be created. For example, if you want to create projects under /home/user: 
     ```	cd /home/user```
-4. Run Petalinux-create command on the command console:
-    ``` petalinux-create --type project --template zynqMP --name <PROJECT_NAME> ```
-5. Change into the directory of your PetaLinux project:
+### Create Petalinux Project:-
+* Run Petalinux-create command on the command console:
+    ```petalinux-create --type project --template zynqMP --name <PROJECT_NAME>```
+* Change into the directory of your PetaLinux project:
    ```cd <plnx_proj_root>```
-6. Import the hardware description with the `petalinux-config` command, by giving the path of the directory containing the `.xsa` file as follows: <br /> 
 
-     ```petalinux-config --get-hw-description=<path_to_xsa_file>```
+### Configure XSA file to the project:-
+Import the hardware description with the `petalinux-config` command, by giving the path of the directory containing the `.xsa` file as follows: <br /> 
+     `petalinux-config --get-hw-description=<path_to_xsa_file>`
 
 This will pop up a window(shown in the following figure) to configure the project. There are few things that need to be configured, in this window, in order to point the kernel to a custom root file system.
 ```
 IMAGE to be added
 ```
-7. Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings -> boot image settings``` and set `image storage media` option to `primary sd`.
-8. Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings -> kernel image settings``` and set the `image storage media` option to `primary sd`.
-9. Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings ->dtb image settings``` and set the `image storage media` option to `primary sd`.
-10. Go to ```Image Packaging Configurations``` and set the `Root filesystem type` option to `SD card`.
+  * Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings -> boot image settings``` and set `image storage media` option to `primary sd`. <br />
+  * Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings -> kernel image settings``` and set the `image storage media` option to `primary sd`.
+  * Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings ->dtb image settings``` and set the `image storage media` option to `primary sd`.
+  * Go to ```Image Packaging Configurations``` and set the `Root filesystem type` option to `SD card`.
 Select Exit and save the new configuration.
-11. Once the system configuration process is complete, run the command below to start the kernel configuration for the embedded OS: <br />
+### Kernel Configuration:-
+Once the system configuration process is complete, run the command below to start the kernel configuration for the embedded OS: <br />
     ``` petalinux-config -c kernel ```
 When the initialization is complete, a configuration menu will be shown:
 ```
 Image to be added 
 
 ```
-Here you can set all configuration settings you need otherwise you can leave the default settings. For ELM bring up firmware add the following settings: 
-  * Configured macb Driver in kernel Configuration. Steps for checking macb driver configuration:- <br />
+Here you can set all configuration settings you need otherwise you can leave the default settings. For ELM bring up firmware add the following settings:
+#### GEM Related configuration 
+Configure macb Driver in kernel Configuration. Steps for checking macb driver configuration:- <br />
 
-   - Then go to to `Device Drivers--> Network device support--> Ethernet Driver Support-->` <br />
+   - Go to  `Device Drivers--> Network device support--> Ethernet Driver Support-->` <br />
  		`[*] Cadence devices` <br />
 		`<*> Cadence MACB/GEM support ` (this option is not selected by default, press 'y' to select, 'n' to deselect.) <br />
    - use left/right arrow keys to `<Save>` option.
 
- * Then go to to <br /> 
- `Device Drivers--> I2C support--> I2C support(I2C[=y])I2C hardware Bus Support-->[*] Cadence I2C controller ` <br />
+#### I2C Related configuration
+ Go to to  `Device Drivers--> I2C support--> I2C support(I2C[=y])I2C hardware Bus Support-->[*] Cadence I2C controller ` <br />
  (this option is not selected by default, press 'space bar' to select, 'n' to deselect.)
  use left/right arrow keys to `<Save>` option.
 
 Save and exit the menu. The kernel configuration process will continue and will issue the following message when completed.
-
-13. Once this process is completed, you can modify the device tree file to allow all required modifications in requested device tree nodes from reserved for this `system-user.dtsi` file.
+### Device tree 
+Once this process is completed, you can modify the device tree file to allow all required modifications in requested device tree nodes from reserved for this `system-user.dtsi` file.
 
 Access the file `project-spec/meta-user/recipes-bsp/device-tree/files/system-user.dtsi` and modify it with the following configs: <br />
 ```
@@ -103,36 +107,39 @@ eeprom@51{
 };
 
 ```
-
-14. Finally, we are ready to build the complete PetaLinux Image by running the command below: <br />
+### Build the project and package 
+Finally, we are ready to build the complete PetaLinux Image by running the command below: <br />
 
 ``` petalinux-build ```
 
 The build process can take several minutes and will issue several messages. 
 This process creates several ELF files in the directory `images/linux`. The last step is to consolidate these files into boot files to be saved to an SD Card and inserted into the Ultrascale+ board.
 
-15. After project is successfully built, run the following command (This is a single line command): <br /> 
-``` petalinux-package --boot --format BIN --fsbl images/linux/zynqmp_fsbl.elf --u-boot images/linux/u-boot.elf --pmufw images/linux/pmufw.elf --fpga images/linux/*.bit --force```
+After the project is successfully built, run the following command (This is a single line command): <br /> 
+``` 
+petalinux-package --boot --format BIN --fsbl images/linux/zynqmp_fsbl.elf --u-boot images/linux/u-boot.elf --pmufw images/linux/pmufw.elf --fpga images/linux/*.bit --force
+
+```
 
 The process will issue several messages and will successfully end with the following message:
 **INFO: Binary is ready.**
 
-16. Navigate to the directory ```<plnx_proj_name>/images/linux``` and verify that the files ```BOOT.BIN,image.ub,boot.scr```. we need to copy on the prepared SD Card (**BOOT** partition) are present.
+Navigate to the directory ```<plnx_proj_name>/images/linux``` and verify that the files `BOOT.BIN,image.ub,boot.scr`. We need to copy on the prepared SD Card (**BOOT** partition) are present.
 
 ## SD card preparation
 * This can be easily done with `gparted` application for Linux. In Ubuntu, open a terminal and type the following command to start `gparted`:
-``` sudogparted ```
+``` sudo gparted ```
 * If `gparted` is not installed, you can install it using the following command:
 ``` sudo apt-get install gparted ```
-* Right click the unallocated space and create a new partition with following settings: <br /> 
+* Right-click the unallocated space and create a new partition with the following settings: <br /> 
    Free Space Proceeding (MiB): 4, <br />
    New Size (MiB) : 512, File System : FAT32, Label : BOOT. Don’t change other settings and click `Add` to finish.
-* Right click the remaining unallocated space and create a new partition with following settings, <br />  
+* Right-click the remaining unallocated space and create a new partition with the following settings, <br />
 Free Space Proceeding (MiB): 0, <br /> 
 Free Space Following(MiB): 0, File System : ext4, Label : rootfs. Don’t change other settings and click `Add` to finish.
 * Apply all changes to create the partitions.
 
-Under Windows you can do this using MiniTool Partition Wizard application. You can download it here:
+Under Windows, you can do this using the MiniTool Partition Wizard application. You can download it here:
 https://www.partitionwizard.com/free-partition-manager.html
 
 
