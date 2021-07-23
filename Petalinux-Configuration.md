@@ -157,5 +157,13 @@ After copy root filesystem to the rootfs partition of the SD card: <br />
 
 
 ## PS
-Several useful packages have been added to the prepared root file system of CentOS 8::net-tools, i2c-tools, cmake, make, git, htop, g++, boost. Other packages which are required for bring up tests are added using rpm.
+Several useful packages have been added to the prepared root file system of CentOS 8::net-tools, i2c-tools, cmake, make, git, htop, g++, boost. Other packages which are required for bring up tests are added using rpm. The extra packages (listed below) are downloaded using this [link.](https://centos.pkgs.org/)
+
+* iperf3 (iperf3-3.5-6.el8.aarch64.rpm)
+* lksctp-tools-doc-1.0.18-3.el8.aarch64.rpm
+* lksctp-tools-devel-1.0.18-3.el8.aarch64.rpm
+* lksctp-tools-1.0.18-3.el8.aarch64.rpm
+* devmem (devmem2-1.0-17.43.aarch64.rpm)
+
+
    
