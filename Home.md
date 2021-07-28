@@ -101,20 +101,22 @@ eeprom@51{
 
 Both the EEPROMS were attempted to test through [this Driver](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842160/Cadence+I2C+Driver) after making some necessary changes to accommodate our design.
 
-But we first need to Instantiate the Device before executing the code by-
- > echo eeprom 0x50 > /sys/bus/i2c/devices/i2c-0/new_device 
-- and
- > echo eeprom 0x51 > /sys/bus/i2c/devices/i2c-0/new_device
-- for the utility and MAC eeprom respectively
+But we first need to Instantiate the Device before executing the code by (for the utility and MAC EEPROM respectively)-
 
+ `> echo eeprom 0x50 > /sys/bus/i2c/devices/i2c-0/new_device `
+
+  `> echo eeprom 0x51 > /sys/bus/i2c/devices/i2c-0/new_device `
 The final shell script can be found at -> ELM_Bring_up_Petalinux/I2C/Shell_Scripts/
 
 The script can be executed using 
- > ./i2c_eeprom_helper.sh i2c 0 16
+ ```
+> cd path/to/script
+> ./i2c_eeprom_helper.sh i2c 0 16
+```
 
-where
+where, the arguments are-
  - `i2c` The EEPROM to test in the /sys filesystem, a full path.
- - `0` is the offfset from the start of the EEPROM, this allows multiple tests to be run at the same time on the same EEPROM.
+ - `0` is the offset from the start of the EEPROM, this allows multiple tests to be run at the same time on the same EEPROM.
  - `16` is the number of bytes to read/write at the offset from the start of the EEPROM.
 
 
@@ -125,10 +127,12 @@ We also attempted to test both the EEPROMS using [i2cset](https://manpages.debia
 This file can be found at -> ELM_Bring_up_Petalinux/I2C/C_program/
 
 The configuration file can be executed as follows: 
- > gcc eeprom_config.c -o 'name of the executable file' 
-- and then,
-
- > ./'name of the executable file'
+ `> gcc eeprom_config.c -o name_of_the_executable_file `
+- Run the executable by,
+```
+> cd path/to/executable
+> ./name_of_the_executable_file
+```
 
 # Clock Synthesizers
 ## Configuration of Si5344
@@ -148,16 +152,19 @@ Version 3.3 was used while building this project. The basic logic must be same i
     2. LVDS 3.3V
     3. 250Mhz with Auto Divider
  9. DCO should be set to FINC/FDEC register control
- 10. Maximize number of low jitter outputs in frequency planner
+ 10. Maximize the number of low jitter outputs in the frequency planner
  11. All other steps are taken care of by the software because of Step 7 choice.
  12. After finishing the project export the project, especially the register file **as a C code header file**
 
-The config and header file for the example project of Si5338 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5338/
+- The config and header file for the example project of Si5338 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5338/
 
-The config and header file for the Si5344 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5344/
+- The config and header file for the Si5344 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5344/
 
-The configuration file can be executed as follows: 
- > gcc si5344_config.c -o 'name of the executable file' 
-- and then,
+- The configuration file can be executed as follows: 
 
- > ./'name of the executable file'
+ ` > gcc si5344_config.c -o name_of_the_executable_file`
+- Run the executable by,
+```
+> cd path/to/executable
+> ./name_of_the_executable_file
+```
