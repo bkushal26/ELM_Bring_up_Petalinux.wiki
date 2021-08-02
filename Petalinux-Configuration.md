@@ -41,7 +41,9 @@ IMAGE to be added
   * Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings -> kernel image settings``` and set the `image storage media` option to `primary sd`.
   * Go to ``` Subsystem AUTO Hardware Settings -> Advanced bootable images storage Settings ->dtb image settings``` and set the `image storage media` option to `primary sd`.
   * Go to ```Image Packaging Configurations``` and set the `Root filesystem type` option to `SD card`.
-Select Exit and save the new configuration.
+* Enable following FPGA Manager by clicking 'Y' button:-
+  * `FPGA Manager`
+* Select Exit and save the new configuration.
 ### Kernel Configuration:-
 Once the system configuration process is complete, run the command below to start the kernel configuration for the embedded OS: <br />
     ``` petalinux-config -c kernel ```
@@ -63,6 +65,24 @@ Configure macb Driver in kernel Configuration. Steps for checking macb driver co
  Go to to  `Device Drivers--> I2C support--> I2C support(I2C[=y])I2C hardware Bus Support-->[*] Cadence I2C controller ` <br />
  (this option is not selected by default, press 'space bar' to select, 'n' to deselect.)
  use left/right arrow keys to `<Save>` option.
+
+#### Other settings to add in `kernel` configuration
+* Enable the following `Power management` options by clicking the 'Y' button
+  * `Suspend to RAM and standby`
+  * `Userspace wakeup sources interface`
+  * Device power management core functionality
+* Enable following `Kernel hacking`
+  * `Compile-time checks and compiler options`
+  * `Debug Filesystem`
+* Enable following `Firmware Drivers`
+  * `Zynq MPSoC Firmware Drivers`
+  * `Xilinx Zynq MPSoC firmware interface`
+  * `Xilinx Zynq MPSoC firmware debug APIs`
+* Enable following `Device Drivers`
+  * `FPGA Configuration Framework`
+    * `Xilinx Zynq UltraScale+ MPSoC FPGA`
+    * `FPGA debug fs`
+
 
 Save and exit the menu. The kernel configuration process will continue and will issue the following message when completed.
 ### Device tree 
