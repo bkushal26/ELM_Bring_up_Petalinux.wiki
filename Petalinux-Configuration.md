@@ -73,7 +73,7 @@ Configure macb Driver in kernel Configuration. Steps for checking macb driver co
   * Device power management core functionality
 * Enable following `Kernel hacking`
   * `Compile-time checks and compiler options`
-  * `Debug Filesystem`
+     * `Debug Filesystem`
 * Enable following `Firmware Drivers`
   * `Zynq MPSoC Firmware Drivers`
   * `Xilinx Zynq MPSoC firmware interface`
