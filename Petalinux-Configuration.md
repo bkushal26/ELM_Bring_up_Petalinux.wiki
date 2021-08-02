@@ -67,7 +67,7 @@ Configure macb Driver in kernel Configuration. Steps for checking macb driver co
  use left/right arrow keys to `<Save>` option.
 
 #### Other settings to add in `kernel` configuration
-* Enable the following `Power management` options by clicking the 'Y' button
+* Enable the following `Power management options` by clicking the 'Y' button
   * `Suspend to RAM and standby`
   * `Userspace wakeup sources interface`
   * Device power management core functionality
