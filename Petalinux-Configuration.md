@@ -76,8 +76,8 @@ Configure macb Driver in kernel Configuration. Steps for checking macb driver co
      * `Debug Filesystem`
 * Enable following `Firmware Drivers`
   * `Zynq MPSoC Firmware Drivers`
-  * `Xilinx Zynq MPSoC firmware interface`
-  * `Xilinx Zynq MPSoC firmware debug APIs`
+    * `Xilinx Zynq MPSoC firmware interface`
+    * `Xilinx Zynq MPSoC firmware debug APIs`
 * Enable following `Device Drivers`
   * `FPGA Configuration Framework`
     * `Xilinx Zynq UltraScale+ MPSoC FPGA`
