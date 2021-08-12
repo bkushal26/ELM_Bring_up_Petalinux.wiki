@@ -23,8 +23,62 @@ sudo firewall-cmd --reload
  ```
 
 # EEPROM Tests
-## Vivado Project
--  Creating project in Vivado by sourcing given .tcl file and enabling i2c0 with **MIO 10-11**
+
+## Testing Codes
+### C Program 
+We also attempted to test both the EEPROMS using [i2cset](https://manpages.debian.org/unstable/i2c-tools/i2cset.8.en.html) and [i2cget](https://manpages.debian.org/unstable/i2c-tools/i2cget.8.en.html) with the help of a C program which could be compiled directly on the board.
+
+This file can be found at -> ELM_Bring_up_Petalinux/I2C/C_program/
+
+The configuration file can be executed as follows: 
+ `> gcc eeprom_config.c -o name_of_the_executable_file `
+- Run the executable by,
+```
+> cd path/to/executable
+> ./name_of_the_executable_file
+```
+**_Note:-_**_The current C code has some logical issues with writing and reading onto all registers. Writing on Individual locations works._
+# Clock Synthesizers
+## Configuration of Si5344
+The SI devices have a proprietary software called ClockBuilder Pro which can generate the register values for any necessary and possible output frequency. This file can be generated as a header file for a C code which can write the register values using i2c-tools commands. The SI5338 had a readymade sample project which was used by us to configure the IC directly. On the basis of this project, SI5344 was actually configured from scratch.
+
+## ClockBuilder-Pro Application Flow
+Version 3.3 was used while building this project. The basic logic must be the same in all further or previous versions
+ 1. Create a New project
+ 2. Choose Jitter Attenuators(SI5344)
+ 3. Set any 8 character or less Device ID (NULL PADDED)
+ 4. Device Revision D
+ 5. Vdd core 1.8V of host device. This is found from the schematics for this device.(Set address as 11010XX==0x68)
+ 6. External Source Type Xtal= 48 Mhz (schematics)
+ 7. Enable Free run only mode (suggested in reference project)
+ 8. All outputs should be enabled (suggested in reference project)
+    1. Stop Low
+    2. LVDS 3.3V
+    3. 250Mhz with Auto Divider
+ 9. DCO should be set to FINC/FDEC register control
+ 10. Maximize the number of low jitter outputs in the frequency planner
+ 11. All other steps are taken care of by the software because of Step 7 choice.
+ 12. After finishing the project export the project, especially the register file **as a C code header file**
+
+- The config and header file for the example project of Si5338 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5338/
+
+- The config and header file for the Si5344 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5344/
+
+- The configuration file can be executed as follows: 
+
+ ` > gcc si5344_config.c -o name_of_the_executable_file`
+- Run the executable by,
+```
+> cd path/to/executable
+> ./name_of_the_executable_file
+```
+
+# old settings backup
+
+This section includes old settings which store old settings and approaches explored earlier. Keeping them as backup.
+## EEPROM related-
+### Vivado Project
+-  Creating a project in Vivado by sourcing given .tcl file and enabling i2c0 with **MIO 10-11**
 
 - Then running synthesis, implementation and generating bitstream as EEPROM is directly connected to PS through MIO. Then exporting the hardware.
 
@@ -95,8 +149,7 @@ eeprom@51{
 ```
 - Build the Petalinux Project
 
-## Testing Codes
-
+## EEPROM Tests 
 ### Shell Scripts
 
 Both the EEPROMS were attempted to test through [this Driver](https://xilinx-wiki.atlassian.net/wiki/spaces/A/pages/18842160/Cadence+I2C+Driver) after making some necessary changes to accommodate our design.
@@ -114,57 +167,8 @@ The script can be executed using
 > ./i2c_eeprom_helper.sh i2c 0 16
 ```
 
-where, the arguments are-
+where the arguments are-
  - `i2c` The EEPROM to test in the /sys filesystem, a full path.
  - `0` is the offset from the start of the EEPROM, this allows multiple tests to be run at the same time on the same EEPROM.
  - `16` is the number of bytes to read/write at the offset from the start of the EEPROM.
 
-
-### C Program
-
-We also attempted to test both the EEPROMS using [i2cset](https://manpages.debian.org/unstable/i2c-tools/i2cset.8.en.html) and [i2cget](https://manpages.debian.org/unstable/i2c-tools/i2cget.8.en.html) with the help of a C program which could be compiled directly on the board.
-
-This file can be found at -> ELM_Bring_up_Petalinux/I2C/C_program/
-
-The configuration file can be executed as follows: 
- `> gcc eeprom_config.c -o name_of_the_executable_file `
-- Run the executable by,
-```
-> cd path/to/executable
-> ./name_of_the_executable_file
-```
-
-# Clock Synthesizers
-## Configuration of Si5344
-The SI devices have a proprietary software called ClockBuilder Pro which can generate the register values for any necessary and possible output frequency. This file can be generated as a header file for a C code which can write the register values using i2c-tools commands. The SI5338 had a readymade sample project which was used by us to configure the IC directly. On the basis of this project, SI5344 was actually configured from scratch.
-
-## ClockBuilder Pro Flow
-Version 3.3 was used while building this project. The basic logic must be same in all further or previous versions
- 1. Create a New project
- 2. Choose Jitter Attenuators(SI5344)
- 3. Set any 8 character or less Device ID (NULL PADDED)
- 4. Device Revision D
- 5. Vdd core 1.8V of host device. This is found from the schematics for this device.(Set address as 11010XX==0x68)
- 6. External Source Type Xtal= 48 Mhz (schematics)
- 7. Enable Free run only mode (suggested in reference project)
- 8. All outputs should be enabled (suggested in reference project)
-    1. Stop Low
-    2. LVDS 3.3V
-    3. 250Mhz with Auto Divider
- 9. DCO should be set to FINC/FDEC register control
- 10. Maximize the number of low jitter outputs in the frequency planner
- 11. All other steps are taken care of by the software because of Step 7 choice.
- 12. After finishing the project export the project, especially the register file **as a C code header file**
-
-- The config and header file for the example project of Si5338 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5338/
-
-- The config and header file for the Si5344 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5344/
-
-- The configuration file can be executed as follows: 
-
- ` > gcc si5344_config.c -o name_of_the_executable_file`
-- Run the executable by,
-```
-> cd path/to/executable
-> ./name_of_the_executable_file
-```
