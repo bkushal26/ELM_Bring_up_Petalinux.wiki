@@ -32,7 +32,8 @@ We also attempted to test both the EEPROMS using [i2cset](https://manpages.debia
 
 This file can be found at -> ELM_Bring_up_Petalinux/I2C/C_program/
 
-The configuration file can be executed as follows: 
+Considering current changes in onboard Linux. These scripts are to be compiled on the target directly. The configuration file(executable) can be created as follows: 
+
  `> gcc eeprom_config.c -o name_of_the_executable_file `
 - Run the executable by,
 ```
@@ -73,7 +74,7 @@ Version 3.3 was used while building this project. The basic logic must be the sa
 
 - The config and header file for the Si5344 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5344/
 
-- The configuration file can be executed as follows: 
+- Considering current changes in onboard Linux. These scripts are to be compiled on the target directly. The configuration file(executable) can be created as follows: 
 
  ` > gcc si5344_config.c -o name_of_the_executable_file`
 - Run the executable by,
