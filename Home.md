@@ -1,12 +1,12 @@
 Welcome to the ELM_Bring_up_Petalinux wiki!
 
+This page serves as manual for the ELM board bring-up tests. In order to conduct these tests, the test scripts need to be transferred to the board. These can be transferred by using `scp`.
+
 # GEM Project
 ## GEM Bring up Tests-
 Two tests are conducted-
  - Ping
  - iperf
-
-In order to conduct these tests, the shell scripts need to be transferred to the board. These can be transferred by using `scp`.
 
 * shellScripts folder includes shell scripts to automate the tests.
 1. ping_iperf_client.sh-To be sourced on Board by- ``` sh ping_iperf_clinet.sh ```
@@ -48,7 +48,7 @@ This section is divided into 2 sub-sections.
 
 ## Clock Synthesizers
 ### Configuration of Si5344 
-The SI devices have a proprietary software called ClockBuilder Pro which can generate the register values for any necessary and possible output frequency. This file can be generated as a header file for a C code which can write the register values using i2c-tools commands. The SI5338 had a readymade sample project which was used by us to configure the IC directly. On the basis of this project, SI5344 was actually configured from scratch.
+The SI devices have a proprietary software called ClockBuilder Pro which can generate the register values for any necessary and possible output frequency. This file can be generated as a header file for a C code which can write the register values using i2c-tools commands. The SI5338 had a readymade sample project which was used by us to configure the IC directly. On the basis of this project, SI5344 was actually configured from scratch. The steps mentioned below are given for reference. However, for configuring the synthesizers, directly jump to the 'Test scripts' section.
 
 ### ClockBuilder-Pro Application Flow
 Version 3.3 was used while building this project. The basic logic must be the same in all further or previous versions
