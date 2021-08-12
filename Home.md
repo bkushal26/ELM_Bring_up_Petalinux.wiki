@@ -40,11 +40,17 @@ The configuration file can be executed as follows:
 > ./name_of_the_executable_file
 ```
 **_Note:-_**_The current C code has some logical issues with writing and reading onto all registers. Writing on Individual locations works._
-# Clock Synthesizers
-## Configuration of Si5344
+# Clock Distribution Network.
+
+This section is divided into 2 sub-sections. 
+1. Clock synthesizers
+2. Frequency check firmware
+
+## Clock Synthesizers
+### Configuration of Si5344 
 The SI devices have a proprietary software called ClockBuilder Pro which can generate the register values for any necessary and possible output frequency. This file can be generated as a header file for a C code which can write the register values using i2c-tools commands. The SI5338 had a readymade sample project which was used by us to configure the IC directly. On the basis of this project, SI5344 was actually configured from scratch.
 
-## ClockBuilder-Pro Application Flow
+### ClockBuilder-Pro Application Flow
 Version 3.3 was used while building this project. The basic logic must be the same in all further or previous versions
  1. Create a New project
  2. Choose Jitter Attenuators(SI5344)
@@ -62,6 +68,7 @@ Version 3.3 was used while building this project. The basic logic must be the sa
  11. All other steps are taken care of by the software because of Step 7 choice.
  12. After finishing the project export the project, especially the register file **as a C code header file**
 
+### Test scripts-
 - The config and header file for the example project of Si5338 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5338/
 
 - The config and header file for the Si5344 can be found at ELM_Bring_up_Petalinux/Clk_Synthesizers/SI5344/
@@ -74,6 +81,9 @@ Version 3.3 was used while building this project. The basic logic must be the sa
 > cd path/to/executable
 > ./name_of_the_executable_file
 ```
+
+## Frequency Check firmware 
+ _**Details coming soon**_
 
 # old settings backup
 
