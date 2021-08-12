@@ -5,7 +5,9 @@ Welcome to the ELM_Bring_up_Petalinux wiki!
 Two tests are conducted-
  - Ping
  - iperf
+
 In order to conduct these tests, the shell scripts need to be transferred to the board. These can be transferred by using `scp`.
+
 * shellScripts folder includes shell scripts to automate the tests.
 1. ping_iperf_client.sh-To be sourced on Board by- ``` sh ping_iperf_clinet.sh ```
 2. ping_iperf_slient.sh-To be sourced on Host PC by- ``` sh ping_iperf_server.sh ```
