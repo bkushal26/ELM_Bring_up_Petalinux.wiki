@@ -88,7 +88,7 @@ Version 3.3 was used while building this project. The basic logic must be the sa
 
 # old settings backup
 
-This section includes old settings which store old settings and approaches explored earlier. Keeping them as backup.
+This section includes old settings and approaches explored earlier. Keeping them as a backup.
 ## EEPROM related-
 ### Vivado Project
 -  Creating a project in Vivado by sourcing given .tcl file and enabling i2c0 with **MIO 10-11**
