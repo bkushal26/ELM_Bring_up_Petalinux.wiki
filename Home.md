@@ -84,7 +84,14 @@ Version 3.3 was used while building this project. The basic logic must be the sa
 ```
 
 ## Frequency Check firmware 
- _**Details coming soon**_
+ The frequency check firmware includes an RTL block() which contains a frequency meter. This design checks the GTH clock frequencies connected to GTH (currently only 2). The output of this frequency block is connected to the custom AXI-SLAVE register. Out of 64 registers, 32 of them are used as status registers and 32 of them are used as control registers. This arrangement is made for REV2 of the test board for ELM where there will be provision to test 12 clocks. The shell script located [here](https://github.com/bkushal26/ELM_Bring_up_Petalinux/tree/main/clockTest) is used to check the frequency output. To perform the frequency tests, first, copy the script onto the board and then do -
+
+```
+sh clkFreqCheck.sh
+```
+
+This checks frequency output stored at respective clock status registers. In the case of REV2, just update the clock mappings in the `clkTestTop.v`  firmware.
+
 
 # old settings backup
 
