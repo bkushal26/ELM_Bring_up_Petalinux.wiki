@@ -92,6 +92,8 @@ sh clkFreqCheck.sh
 
 This checks frequency output stored at respective clock status registers. In the case of REV2, just update the clock mappings in the `clkTestTop.v`  firmware.
 
+# Xilinx Virtual Cable (XVC)
+
 
 # old settings backup
 
