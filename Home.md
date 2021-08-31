@@ -93,7 +93,8 @@ sh clkFreqCheck.sh
 This checks frequency output stored at respective clock status registers. In the case of REV2, just update the clock mappings in the `clkTestTop.v`  firmware.
 
 # Xilinx Virtual Cable (XVC)
-
+* To start the XVC server  `./xvcserver`.
+* connect from Vivado to 192.168.100.2 port 2542
 
 # old settings backup
 
