@@ -8,14 +8,15 @@ Two tests are conducted-
  - Ping
  - iperf
 
-* shellScripts folder includes shell scripts to automate the tests.
+GEM folder includes shell scripts to automate the tests.
 1. ping_iperf_client.sh-To be sourced on Board by- ``` sh ping_iperf_clinet.sh ```
 2. ping_iperf_slient.sh-To be sourced on Host PC by- ``` sh ping_iperf_server.sh ```
 
 * Note-Current Petalinux images are configured to static IP settings
 
-#### Note regarding iperf tests- 
- If after launching shell script on the server, if this error is printed-```iperf3: error - unable to connect to server: No route to host``` then chances are firewall is blocking the iperf data packets. In that case, Follow the following steps-
+#### Notes regarding iperf tests- 
+*  User first needs to start Iperf server on the host system by running ping_iperf_server.sh script.
+* If after launching shell script on the server, if this error is printed-```iperf3: error - unable to connect to server: No route to host``` then chances are firewall is blocking the iperf data packets. In that case, Follow the following steps-
  1. Check if the port is open by- ``` sudo firewall-cmd --list-ports ```
  2. If you dont see 5201/udp or 5201/tcp, add them by- <br />
  ```
