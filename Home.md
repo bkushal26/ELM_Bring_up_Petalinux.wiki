@@ -41,7 +41,7 @@ Considering current changes in onboard Linux. These scripts are to be compiled o
 > cd path/to/executable
 > ./name_of_the_executable_file
 ```
-**_Note:-_**_The current C code has some logical issues with writing and reading onto all registers. Writing on Individual locations works._
+
 # Clock Distribution Network.
 
 This section is divided into 2 sub-sections. 
@@ -93,9 +93,21 @@ sh clkFreqCheck.sh
 
 This checks frequency output stored at respective clock status registers. In the case of REV2, just update the clock mappings in the `clkTestTop.v`  firmware.
 
+## Custom Axi-Slave
+
 # Xilinx Virtual Cable (XVC)
-* To start the XVC server  `./xvcserver`.
-* connect from Vivado to 192.168.100.2 port 2542
+* First, the User needs to start the XVC server onto the board. This can be done by doing-  
+```
+> cd path/to/xvc/execuatble
+> ./xvcserver
+
+```
+_Note- Currently, the XVC source code and working executable is stored at `/root/xvc_mem` directory onboard running Linux._
+
+* Connect from Vivado to 192.168.100.2 port 2542:-
+  *   `Open New--> Open New Target.. --> Next --> Connect to : Local server (target is on local machine) --> Add Xilinx Virtual Cable (XVC)`
+         - Host Name:- 192.168.100.2
+         - Port:- 2542
 
 # old settings backup
 
