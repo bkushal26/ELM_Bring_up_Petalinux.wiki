@@ -10,7 +10,7 @@ Two tests are conducted-
 
 GEM folder includes shell scripts to automate the tests.
 1. ping_iperf_client.sh-To be sourced on Board by- ``` sh ping_iperf_clinet.sh ```
-2. ping_iperf_slient.sh-To be sourced on Host PC by- ``` sh ping_iperf_server.sh ```
+2. ping_iperf_server.sh-To be sourced on Host PC by- ``` sh ping_iperf_server.sh ```
 
 * Note-Current Petalinux images are configured to static IP settings
 
