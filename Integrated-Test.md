@@ -15,8 +15,10 @@ Current script Tests following interfaces-
 - The script is already copied onto the board at this path `/root/topModule `
 - In the Git repo, the script can be found at - `ELM_Bring_up_Petalinux/topWrapper/ `
 
+**_Note for Test on a new setup/desktop_**- To run this script from the desktop (other than madorsky-d2), the user first needs to change the path of directories in test the scripts, relative to the desktop being used for tests. This can be done by editing the path given for each test interface.
+
 ## Running the Test
-- To run the script from board-
+- To run the script from the board-
 ```
 > cd /root/topModule
 > sh ELM_bring_UP.sh
@@ -43,9 +45,9 @@ Current script Tests following interfaces-
    +-----+--------------------------------------------------------------+
    | 'x' | DDR                                                          |
 ****************************************************************************
-Select the next Test by putting respective index,press 'e' to exit > e
+Select the next Test by putting respective index, press 'e' to exit > e
 
 ```
 
 - User can start with any test or jump to any test. 
-**_Note for GEM_**- GEM bring up includes 2 tests, Ping and Iperf. To run Iperf test, user needs to enable iperf server on the host PC, which can be done using the `ping_iperf_server.sh`
+**_Note for GEM_**- GEM bring up includes 2 tests, Ping and Iperf. To run Iperf test, the user first needs to enable iperf server on the host PC, which can be done using the `ping_iperf_server.sh`
