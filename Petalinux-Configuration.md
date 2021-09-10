@@ -95,6 +95,12 @@ Access the file `project-spec/meta-user/recipes-bsp/device-tree/files/system-use
 chosen {
 bootargs = "console=ttyPS0,115200 earlyprintk  root=/dev/mmcblk0p2 rw rootwait";
 };
+debug_bridge_0: debug_bridge@80010000 {
+                   clock-names = "s_axi_aclk";
+                   clocks = <&zynqmp_clk 71>;
+                   compatible = "xlnx,debug-bridge-3.0", "generic-uio";
+                   reg = <0x0 0x80010000 0x0 0x10000>;
+};
 };
 &sdhci0{
         status = "okay";
