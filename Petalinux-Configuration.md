@@ -70,7 +70,7 @@ Configure macb Driver in kernel Configuration. Steps for checking macb driver co
 * Enable the following `Power management options` by clicking the 'Y' button
   * `Suspend to RAM and standby`
   * `Userspace wakeup sources interface`
-  * Device power management core functionality
+  * `Device power management core functionality`
 * Enable following `Kernel hacking`
   * `Compile-time checks and compiler options`
      * `Debug Filesystem`
