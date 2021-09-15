@@ -1,6 +1,7 @@
 Welcome to the ELM_Bring_up_Petalinux wiki!
 
-This page serves as manual for the ELM board bring-up tests. In order to conduct these tests, the test scripts need to be transferred to the board. These can be transferred by using `scp`.
+This page serves as instructions and a user guide for the ELM board bring-up tests (Individual Tests, for integrated Tets, visit [Integrated-Tests wiki page](https://github.com/bkushal26/ELM_Bring_up_Petalinux/wiki/Integrated-Test) ). 
+In order to conduct these tests, the test scripts need to be transferred to the board. These can be transferred by using `scp`.
 
 # GEM Project
 ## GEM Bring up Tests-
@@ -85,15 +86,18 @@ Version 3.3 was used while building this project. The basic logic must be the sa
 ```
 
 ## Frequency Check firmware 
- The frequency check firmware includes an RTL block() which contains a frequency meter. This design checks the GTH clock frequencies connected to GTH (currently only 2). The output of this frequency block is connected to the custom AXI-SLAVE register. Out of 64 registers, 32 of them are used as status registers and 32 of them are used as control registers. This arrangement is made for REV2 of the test board for ELM where there will be provision to test 12 clocks. The shell script located [here](https://github.com/bkushal26/ELM_Bring_up_Petalinux/tree/main/clockTest) is used to check the frequency output. To perform the frequency tests, first, copy the script onto the board and then do -
+ The frequency check firmware includes an RTL block() which contains a frequency meter. This design checks the GTH clock frequencies connected to GTH (currently only 2). The output of this frequency block is connected to the custom AXI-SLAVE register. The shell script located [here](https://github.com/bkushal26/ELM_Bring_up_Petalinux/tree/main/clockTest) is used to check the frequency output. To perform the frequency tests, first, copy the script onto the board and then do -
 
 ```
 sh clkFreqCheck.sh
 ```
 
-This checks frequency output stored at respective clock status registers. In the case of REV2, just update the clock mappings in the `clkTestTop.v`  firmware.
+This checks frequency output stored at respective clock status registers. In the case of REV2 of the test board, just update the clock mappings in the `clkTestTop.v`  firmware. 
 
 ## Custom Axi-Slave
+
+The purpose of implementing this module is to be able to store the output of the frequency meter into memory-mapped registers and then read the contents of those using some Linux userspace application. Current firmware includes in total 64 registers, Out of 64, 32 of them are used as status registers and 32 of them are used as control registers. The control registers can have read and write access from Linux userspace and can control any firmware implemented on the PL side of the ZYNQ. The status registers on the other hand can be only read from PS, but get written by firmware in PL. This arrangement is made for REV2 of the test board for ELM where there will be provision to test 12 clocks. 
+The base address for this register is `0x80020000` and the status registers start from `0x80020080`. Users can verify this by opening the` address editor tab` in the Vivado design suite. 
 
 # Xilinx Virtual Cable (XVC)
 * First, the User needs to start the XVC server onto the board. This can be done by doing-  
